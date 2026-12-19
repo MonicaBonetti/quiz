@@ -593,31 +593,23 @@
 
 <div data-auralima-calculateur="ae2117f3a02a/cfi15w"></div>
 <script src="https://auralima.app/embed.js" async></script>
+<h2>Entre ton email et découvre si ta charge mentale te vole des moments précieux en famille.</h2>
+       <form method="post" action="https://systeme.io/embedded/42011457/subscription" onsubmit="return saveScore()">
+        <input type="text" name="first_name" placeholder="Ton prénom" required style="width:100%;padding:14px 18px;border-radius:12px;border:2px solid rgba(74,46,26,0.12);font-family:'Nunito',sans-serif;font-size:1rem;color:#3a2510;background:#fff;outline:none;margin-bottom:12px;display:block;" />
+        <input type="email" name="email" placeholder="Ton email" required style="width:100%;padding:14px 18px;border-radius:12px;border:2px solid rgba(74,46,26,0.12);font-family:'Nunito',sans-serif;font-size:1rem;color:#3a2510;background:#fff;outline:none;margin-bottom:16px;display:block;" />
+        <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.85rem;color:#9b6c48;text-align:left;margin-bottom:20px;cursor:pointer;line-height:1.5;">
+          <input type="checkbox" id="consent-check" required style="width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:#cd764b;" />
+          <span>Je consens à recevoir des emails.<br><em>(Pas de spam, tu te désinscris quand tu veux.)</em></span>
+        </label>
+        <button type="submit" style="display:block;width:100%;background:#cd764b;color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;padding:15px 40px;border-radius:50px;border:none;cursor:pointer;">Je découvre mes résultats →</button>
+        <p class="error-msg" id="error-msg">Réponds à toutes les questions, entre ton prénom, ton email et coche la case.</p>
+      </form>
+      <div class="step-nav" style="margin-top:14px;">
+        <button type="button" class="btn-back" onclick="prevStep(5)">← Retour</button>
+      </div>
+    </div>
+    </div>
 
-<!-- Conservé pour éviter une erreur si saveScore() ou ton code y fait référence -->
-<p class="error-msg" id="error-msg" style="display:none;">Réponds à toutes les questions, entre ton prénom, ton email et coche la case.</p>
-
-<script>
-  // Le formulaire n'existe plus, donc onsubmit="return saveScore()" ne se déclenche plus.
-  // On lance saveScore() une seule fois, dès que le bloc Auralima devient visible.
-  (function () {
-    var cible = document.querySelector('[data-auralima-calculateur]');
-    var dejaFait = false;
-    function lancer() {
-      if (dejaFait) return;
-      dejaFait = true;
-      try { if (typeof saveScore === 'function') saveScore(); } catch (e) { console.error(e); }
-    }
-    if (cible && 'IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { lancer(); obs.disconnect(); }
-      }, { threshold: 0.1 });
-      obs.observe(cible);
-    } else {
-      lancer();
-    }
-  })();
-</script>
 
 <div class="step-nav" style="margin-top:14px;">
   <button type="button" class="btn-back" onclick="prevStep(5)">← Retour</button>
